@@ -254,6 +254,7 @@
         plistSources = {
           "com.user.sync-pi-sessions" = ./machine/macos/Library/LaunchAgents/com.user.sync-pi-sessions.plist;
           "com.user.sync-claude-sessions" = ./machine/macos/Library/LaunchAgents/com.user.sync-claude-sessions.plist;
+          "com.user.setenv-idapython" = ./machine/macos/Library/LaunchAgents/com.user.setenv-idapython.plist;
         };
         plistPackage = pkgs.runCommandLocal "launch-agent-plists" {} (
           ''mkdir -p $out
@@ -264,19 +265,18 @@
         );
       in {
         home.activation.launchAgents = lib.hm.dag.entryAfter ["writeBoundary"] ''
-          AGENTS=(
-            com.user.sync-pi-sessions
-            com.user.sync-claude-sessions
-          )
+          AGENTS=(${lib.concatStringsSep " " (builtins.attrNames plistSources)})
+          domain="gui/$(id -u)"
           for agent in "''${AGENTS[@]}"; do
             plist="$HOME/Library/LaunchAgents/$agent.plist"
-            if /bin/launchctl list "$agent" &>/dev/null; then
-              run /bin/launchctl unload -w "$plist"
+            if /bin/launchctl print "$domain/$agent" &>/dev/null; then
+              run /bin/launchctl bootout "$domain/$agent"
             fi
             run rm -f "$plist"
             run cp "${plistPackage}/$agent.plist" "$plist"
             run chmod 644 "$plist"
-            run /bin/launchctl load -w "$plist"
+            run /bin/launchctl enable "$domain/$agent"
+            run /bin/launchctl bootstrap "$domain" "$plist"
           done
         '';
       };
