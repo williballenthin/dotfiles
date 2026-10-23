@@ -52,7 +52,7 @@ show_agent_labels_on_pane_borders = true
 status_indicators = "symbols"
 agent_panel_sort = "spaces"
 [theme]
-name = "catppuccin"
+name = "gruvbox"
 auto_switch = false
 
 # https://github.com/plannotator/herdr-annotate
