@@ -6,6 +6,7 @@
 - use `gh` when appropriate, read-only unless explicitly requested
 - use git worktrees for each new branch, avoid pulling submodules unless required. put new worktrees in .claude/worktree/*.
 - NEVER use `git checkout --`, `git restore`, `git reset`, or `git stash` on files you didn't modify. Other people may be working on the project at the same time. When staging for commits, use hunk-level staging (`git add -p` or specific file paths) to only include your own changes.
+- for backup refs (e.g. before a history rewrite), create a tag with the `keep/` prefix (e.g. `keep/<branch>-before-rewrite`), not a branch. branches can move; tags stay fixed.
 - when asked to address a github issue: assign to yourself, work on it, commit, create a PR that references the issue (e.g. "Closes #N" in the PR body) so it auto-closes on merge. Do NOT close the issue directly — let the maintainer close it via PR merge.
 - when finishing a task, always:
   - explain if there were any deviations from the plan. anything skipped or changed?
