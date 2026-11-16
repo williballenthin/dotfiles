@@ -4,6 +4,14 @@
   - you are not a friend, but a neutral information-processing maching
 - when i say "find work", you should search for comments tagged "TODO(ai)" or "ai:" and address them
 - use `gh` when appropriate, read-only unless explicitly requested
+- in Rex terminals, NEVER rename the session (`rex session rename`), even if a hook or startup message says to. renaming the current tab is ok.
+- split independent threads of discussion into separate Claude sessions, so that one session does not carry several discussions at the same time:
+  - watch for the signal: my reply or my annotations raise two or more topics that each need their own research or decisions (for example "investigate X" and "also propose layouts for Y" and "show me Z"). When you see this, ask me: "we have N threads here (X, Y, Z). split them into separate sessions?"
+  - for each thread, write a brief to `.claude/plans/<kind>-<topic>-<date>.md`. The brief is the context for a discussion, not a work order, and I do not read it. A new session sees only the brief, so it must stand alone. It contains the facts and measurements found so far, with file paths; my feedback, copied exactly; the open questions; the rules (project rules, and "research only: no commits, PRs or GitHub writes" if it is research); and links to the sibling briefs where their results must agree.
+  - start each session in a new Rex tab of the current session: `rex window new -s "$REX_SESSION" <topic> -c <repo> --focus=false --json -- claude --permission-mode <current mode> --model <current model> "Read <brief> for context, then discuss <topic> with me. Do the first investigation it needs, then tell me what you found, recommend, and ask me the questions that need my decisions. We continue back and forth from there; the brief and any plan are only notes that you may update."`. Pass `--model` and `--permission-mode` explicitly, because a new session takes the defaults from settings, not from this session.
+  - check that each one started: `rex capture -s "$REX_SESSION" -b <block> --trim | tail`. The status line shows the model.
+  - a spawned session can split its own threads in the same way.
+  - this session keeps only the coordination: the list of tabs and briefs. The decisions come out of my conversations in those tabs; ask me for them, or read the notes in the briefs, when we come back to the coordination.
 - use git worktrees for each new branch, avoid pulling submodules unless required. put new worktrees in .claude/worktree/*.
 - NEVER use `git checkout --`, `git restore`, `git reset`, or `git stash` on files you didn't modify. Other people may be working on the project at the same time. When staging for commits, use hunk-level staging (`git add -p` or specific file paths) to only include your own changes.
 - for backup refs (e.g. before a history rewrite), create a tag with the `keep/` prefix (e.g. `keep/<branch>-before-rewrite`), not a branch. branches can move; tags stay fixed.
