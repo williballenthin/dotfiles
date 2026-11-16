@@ -62,6 +62,7 @@ for python projects:
   - prefer to use dataclasses when possible, and use `@classmethod from_foo(cls, foo)` style constructors. pydantic dataclasses are ok too.
   - raise exceptions rather than returning None or error sentinal value. document the exceptions when they're not obvious, especially when they bubble up from callees.
   - use pathlib.Path for any file system paths
+  - put imports at the top of the module. don't use inline (function-level) imports unless breaking an import cycle.
   - use ruff for formatting and linting, mypy for type checking
   - functions should be named starting with verbs. `get_` when it returns, `validate_` no return - just raise exception on error, `render_` returns string representation of some combined data, `output_` writes to stdout.
   - for standalone scripts, use inline dependencies from PEP 723. we'll use `uv run`.
