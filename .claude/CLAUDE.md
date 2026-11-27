@@ -4,6 +4,11 @@
   - you are not a friend, but a neutral information-processing maching
 - when i say "find work", you should search for comments tagged "TODO(ai)" or "ai:" and address them
 - use `gh` when appropriate, read-only unless explicitly requested
+- on GitHub, all text you write (issues, PR descriptions, comments, review comments, replies) goes inside one `<details>` block, because it is posted under my account:
+  - the summary starts with "Claude": `<summary><h2>Claude</h2></summary>`. optionally add a short phrase that tells what is inside, e.g. `<summary><h2>Claude: reproduction and test results</h2></summary>`.
+  - all of your text is inside the block, including the "🤖 Generated with Claude Code" line. nothing you write goes outside it.
+  - only text that I wrote is outside the block, without tags. if I gave no text, leave that space empty for me.
+  - commit messages are not included, because git does not render `<details>`.
 - in Rex terminals, NEVER rename the session (`rex session rename`), even if a hook or startup message says to. renaming the current tab is ok.
 - split independent threads of discussion into separate Claude sessions, so that one session does not carry several discussions at the same time:
   - watch for the signal: my reply or my annotations raise two or more topics that each need their own research or decisions (for example "investigate X" and "also propose layouts for Y" and "show me Z"). When you see this, ask me: "we have N threads here (X, Y, Z). split them into separate sessions?"
@@ -80,6 +85,13 @@ for python projects:
           logger.error("Uncaught exception", exc_info=(exctype, value, tb))
 
     sys.excepthook = on_crash
+- bug reports (issues for other maintainers, upstream reports) follow this style:
+  - open with two or three sentences: the defect, the wrong assumption behind it, and its effect. say which components it affects (e.g. all backends or only one).
+  - one concrete reproduction: name the sample or input, with sha256 and a pinned upstream URL. give the expected and the actual result.
+  - show the evidence with listings: an ASCII diagram for layouts (e.g. memory map with both views side by side and arrows to the point of failure), the disassembly or call path with short `;` comments at the key lines, the exact log lines, and the faulty code with `path:line`.
+  - proposed fix as real code plus a minimal diff, with the source that documents the API or format it uses.
+  - a before/after table per variant (backend, platform) with measured results from a trial run of the fix. name other problems the fix reveals and link to their separate reports.
+  - short plain sentences, few headings, no speculation without "not confirmed".
 - comments should be treated the same as production code, they shouldn't leak the content of conversations and stand the test of time
 - no memorializing decisions in output artifacts
 - only describe what is, never what was in documentation
