@@ -56,8 +56,6 @@
 [fetch]
     # prune locally branches that have been removed on the remote
     prune = true
-    # and tags, too
-    pruneTags = true
     all = true
 [commit]
     # show full diff in commit composition window.
